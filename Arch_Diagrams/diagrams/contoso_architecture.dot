@@ -1,0 +1,389 @@
+digraph "Contoso Architecture" {
+	graph [bb="0,0,1382.4,1719.4",
+		bgcolor=white,
+		fontcolor="#2D3436",
+		fontname="Sans-Serif",
+		fontsize=14,
+		label="Contoso Architecture",
+		lheight=0.21,
+		lp="691.2,11.5",
+		lwidth=1.75,
+		nodesep=0.8,
+		pad=0.5,
+		rankdir=TB,
+		ranksep=1.2,
+		splines=ortho
+	];
+	node [fixedsize=true,
+		fontcolor="#2D3436",
+		fontname="Sans-Serif",
+		fontsize=13,
+		height=1.4,
+		imagescale=true,
+		label="\N",
+		labelloc=b,
+		shape=box,
+		style=rounded,
+		width=1.4
+	];
+	edge [color="#7B8894"];
+	subgraph "cluster_VNet: vnet-contoso-auea-001 (10.10.0.0/16)" {
+		graph [bb="8,222.8,1114,1339",
+			bgcolor="#E5F5FD",
+			fontname="Sans-Serif",
+			fontsize=12,
+			label="VNet: vnet-contoso-auea-001 (10.10.0.0/16)",
+			labeljust=l,
+			lheight=0.18,
+			lp="132.25,1328.7",
+			lwidth=3.23,
+			pencolor="#AEB6BE",
+			rankdir=LR,
+			shape=box,
+			style=rounded
+		];
+		subgraph "cluster_snet-frontend (10.10.1.0/24)" {
+			graph [bb="658,1122,1106,1310.3",
+				bgcolor="#E3F2FD",
+				fontname="Sans-Serif",
+				fontsize=13,
+				label="snet-frontend (10.10.1.0/24)",
+				labeljust=l,
+				lheight=0.19,
+				lp="749.62,1299.5",
+				lwidth=2.32,
+				margin=15,
+				pencolor="#AEB6BE",
+				rankdir=LR,
+				shape=box,
+				style=rounded
+			];
+			f53e5bc996d74736940bd077029a0e99	[height=1.9,
+				image="/Users/kossivihyacintheagbedjinou/Downloads/Architecture_Diagrams_Python_AI-main/venv/lib/python3.9/site-packages/resources/azure/\
+network/application-gateway.png",
+				label="agw-contoso",
+				pos="882,1205.4",
+				shape=none];
+			"0177b26f6f40423baee364850e2709c5"	[height=1.9,
+				image="/Users/kossivihyacintheagbedjinou/Downloads/Architecture_Diagrams_Python_AI-main/venv/lib/python3.9/site-packages/resources/azure/\
+network/network-security-groups-classic.png",
+				label=NSG,
+				pos="723,1205.4",
+				shape=none];
+			"31e4933b3fcb4714b0e12badeb8107c5"	[height=1.9,
+				image="/Users/kossivihyacintheagbedjinou/Downloads/Architecture_Diagrams_Python_AI-main/venv/lib/python3.9/site-packages/resources/azure/\
+network/route-tables.png",
+				label="Route Table",
+				pos="1041,1205.4",
+				shape=none];
+		}
+		subgraph "cluster_snet-backend (10.10.2.0/24)" {
+			graph [bb="136,676.4,1061,1087.5",
+				bgcolor="#F3E5F5",
+				fontname="Sans-Serif",
+				fontsize=13,
+				label="snet-backend (10.10.2.0/24)",
+				labeljust=l,
+				lheight=0.19,
+				lp="228.38,1076.8",
+				lwidth=2.34,
+				margin=15,
+				pencolor="#AEB6BE",
+				rankdir=LR,
+				shape=box,
+				style=rounded
+			];
+			"201e7ee59e2b40efb9416b5f35cbbb4a"	[height=1.9,
+				image="/Users/kossivihyacintheagbedjinou/Downloads/Architecture_Diagrams_Python_AI-main/venv/lib/python3.9/site-packages/resources/azure/\
+compute/app-services.png",
+				label="app-frontend-portal",
+				pos="678,982.6",
+				shape=none];
+			"4069372f720c4b32a9c17abe96f5a944"	[height=1.9,
+				image="/Users/kossivihyacintheagbedjinou/Downloads/Architecture_Diagrams_Python_AI-main/venv/lib/python3.9/site-packages/resources/azure/\
+compute/app-services.png",
+				label="app-order-api",
+				pos="618,759.8",
+				shape=none];
+			"201e7ee59e2b40efb9416b5f35cbbb4a" -> "4069372f720c4b32a9c17abe96f5a944"	[dir=forward,
+				fontcolor="#2D3436",
+				fontname="Sans-Serif",
+				fontsize=13,
+				pos="e,654.8,828.03 654.8,914.24 654.8,914.24 654.8,839.55 654.8,839.55"];
+			e2dd5d92d5044603983438d1c057c0fd	[height=1.9,
+				image="/Users/kossivihyacintheagbedjinou/Downloads/Architecture_Diagrams_Python_AI-main/venv/lib/python3.9/site-packages/resources/azure/\
+general/server-farm.png",
+				label="asp-contoso-prod",
+				pos="360,982.6",
+				shape=none];
+			ce478e622ad8446dbf7f560903283e7b	[height=1.9,
+				image="/Users/kossivihyacintheagbedjinou/Downloads/Architecture_Diagrams_Python_AI-main/venv/lib/python3.9/site-packages/resources/azure/\
+general/server-farm.png",
+				label="asp-contoso-backend",
+				pos="519,982.6",
+				shape=none];
+			"960a1ec7d63541e897d1cea55849581c"	[height=1.9,
+				image="/Users/kossivihyacintheagbedjinou/Downloads/Architecture_Diagrams_Python_AI-main/venv/lib/python3.9/site-packages/resources/azure/\
+compute/function-apps.png",
+				label="func-order-processor",
+				pos="837,982.6",
+				shape=none];
+			"70b878b559424ea09be446fe09294bbb"	[height=1.9,
+				image="/Users/kossivihyacintheagbedjinou/Downloads/Architecture_Diagrams_Python_AI-main/venv/lib/python3.9/site-packages/resources/azure/\
+integration/service-bus.png",
+				label="sb-contoso-orders",
+				pos="886,759.8",
+				shape=none];
+			"960a1ec7d63541e897d1cea55849581c" -> "70b878b559424ea09be446fe09294bbb"	[dir=forward,
+				fontcolor="#2D3436",
+				fontname="Sans-Serif",
+				fontsize=13,
+				pos="e,852.87,828.03 852.87,914.24 852.87,914.24 852.87,839.55 852.87,839.55"];
+			"9a1d7b25ed7a475b8de5effbd8fe0a12"	[height=1.9,
+				image="/Users/kossivihyacintheagbedjinou/Downloads/Architecture_Diagrams_Python_AI-main/venv/lib/python3.9/site-packages/resources/azure/\
+network/network-security-groups-classic.png",
+				label=NSG,
+				pos="201,982.6",
+				shape=none];
+			"61525ba980b7452c8400b169a0521491"	[height=1.9,
+				image="/Users/kossivihyacintheagbedjinou/Downloads/Architecture_Diagrams_Python_AI-main/venv/lib/python3.9/site-packages/resources/azure/\
+network/route-tables.png",
+				label="Route Table",
+				pos="996,982.6",
+				shape=none];
+		}
+		subgraph "cluster_snet-data (10.10.3.0/24)" {
+			graph [bb="16,230.8,941,641.9",
+				bgcolor="#FFF3E0",
+				fontname="Sans-Serif",
+				fontsize=13,
+				label="snet-data (10.10.3.0/24)",
+				labeljust=l,
+				lheight=0.19,
+				lp="96,631.15",
+				lwidth=2.00,
+				margin=15,
+				pencolor="#AEB6BE",
+				rankdir=LR,
+				shape=box,
+				style=rounded
+			];
+			fab12ae2309446d895bc175c7bd6656f	[height=1.9,
+				image="/Users/kossivihyacintheagbedjinou/Downloads/Architecture_Diagrams_Python_AI-main/venv/lib/python3.9/site-packages/resources/azure/\
+database/sql-servers.png",
+				label="sqlsrv-contoso",
+				pos="81,537",
+				shape=none];
+			"672615b5809a4424831639b748ab70da"	[height=1.9,
+				image="/Users/kossivihyacintheagbedjinou/Downloads/Architecture_Diagrams_Python_AI-main/venv/lib/python3.9/site-packages/resources/azure/\
+database/sql-databases.png",
+				label="sqldb-orders",
+				pos="876,314.2",
+				shape=none];
+			bf06e1897192438cb869d6c626b3f0f8	[height=1.9,
+				image="/Users/kossivihyacintheagbedjinou/Downloads/Architecture_Diagrams_Python_AI-main/venv/lib/python3.9/site-packages/resources/azure/\
+storage/storage-accounts.png",
+				label=stcontosodata001,
+				pos="638,314.2",
+				shape=none];
+			"7fbcd84b410245f09c56f6879051100b"	[height=1.9,
+				image="/Users/kossivihyacintheagbedjinou/Downloads/Architecture_Diagrams_Python_AI-main/venv/lib/python3.9/site-packages/resources/azure/\
+security/key-vaults.png",
+				label="kv-contoso-prod",
+				pos="320,314.2",
+				shape=none];
+			"522e9babc33749718eeec74e241f96ca"	[height=1.9,
+				image="/Users/kossivihyacintheagbedjinou/Downloads/Architecture_Diagrams_Python_AI-main/venv/lib/python3.9/site-packages/resources/azure/\
+network/private-endpoint.png",
+				label="PE-SQL",
+				pos="558,537",
+				shape=none];
+			"522e9babc33749718eeec74e241f96ca" -> "672615b5809a4424831639b748ab70da"	[dir=forward,
+				fontcolor="#2D3436",
+				fontname="Sans-Serif",
+				fontsize=13,
+				pos="e,876,382.48 598,468.84 598,439.15 598,411 598,411 598,411 876,411 876,411 876,411 876,393.99 876,393.99"];
+			d877ed9642294f1aa4f34490bff06383	[height=1.9,
+				image="/Users/kossivihyacintheagbedjinou/Downloads/Architecture_Diagrams_Python_AI-main/venv/lib/python3.9/site-packages/resources/azure/\
+network/private-endpoint.png",
+				label="PE-Storage",
+				pos="399,537",
+				shape=none];
+			d877ed9642294f1aa4f34490bff06383 -> bf06e1897192438cb869d6c626b3f0f8	[dir=forward,
+				fontcolor="#2D3436",
+				fontname="Sans-Serif",
+				fontsize=13,
+				pos="e,587.66,314 409.9,468.88 409.9,403.3 409.9,314 409.9,314 409.9,314 576.15,314 576.15,314"];
+			"3202c02f5a534d62b8a97a78d7b236da"	[height=1.9,
+				image="/Users/kossivihyacintheagbedjinou/Downloads/Architecture_Diagrams_Python_AI-main/venv/lib/python3.9/site-packages/resources/azure/\
+network/private-endpoint.png",
+				label="PE-KV",
+				pos="240,537",
+				shape=none];
+			"3202c02f5a534d62b8a97a78d7b236da" -> "7fbcd84b410245f09c56f6879051100b"	[dir=forward,
+				fontcolor="#2D3436",
+				fontname="Sans-Serif",
+				fontsize=13,
+				pos="e,280,382.43 280,468.64 280,468.64 280,393.95 280,393.95"];
+			cbfa604b663244fd88e744ac9440d03e	[height=1.9,
+				image="/Users/kossivihyacintheagbedjinou/Downloads/Architecture_Diagrams_Python_AI-main/venv/lib/python3.9/site-packages/resources/azure/\
+network/network-security-groups-classic.png",
+				label=NSG,
+				pos="717,537",
+				shape=none];
+			c05036f0c4f5442c9fa959f5ee1c6686	[height=1.9,
+				image="/Users/kossivihyacintheagbedjinou/Downloads/Architecture_Diagrams_Python_AI-main/venv/lib/python3.9/site-packages/resources/azure/\
+network/route-tables.png",
+				label="Route Table",
+				pos="876,537",
+				shape=none];
+		}
+		ea7e143a170d4a7fb1cc26c82d7be761	[height=1.9,
+			image="/Users/kossivihyacintheagbedjinou/Downloads/Architecture_Diagrams_Python_AI-main/venv/lib/python3.9/site-packages/resources/azure/\
+network/firewall.png",
+			label="azfw-contoso",
+			pos="1050,314.2",
+			shape=none];
+		f53e5bc996d74736940bd077029a0e99 -> "201e7ee59e2b40efb9416b5f35cbbb4a"	[dir=forward,
+			fontcolor="#2D3436",
+			fontname="Sans-Serif",
+			fontsize=13,
+			pos="e,700.5,1050.8 859.5,1137.2 859.5,1107.8 859.5,1080 859.5,1080 859.5,1080 700.5,1080 700.5,1080 700.5,1080 700.5,1062.3 700.5,1062.3"];
+		"0177b26f6f40423baee364850e2709c5" -> ea7e143a170d4a7fb1cc26c82d7be761	[dir=forward,
+			fontcolor="#2D3436",
+			fontname="Sans-Serif",
+			fontsize=13,
+			pos="e,1034.7,382.58 747.9,1137.2 747.9,1045.3 747.9,893 747.9,893 747.9,893 1034.7,893 1034.7,893 1034.7,893 1034.7,394.1 1034.7,394.1"];
+		"201e7ee59e2b40efb9416b5f35cbbb4a" -> "3202c02f5a534d62b8a97a78d7b236da"	[dir=forward,
+			fontcolor="#2D3436",
+			fontname="Sans-Serif",
+			fontsize=13,
+			pos="e,261.15,605.3 641.2,914.36 641.2,881.87 641.2,850 641.2,850 641.2,850 261.15,850 261.15,850 261.15,850 261.15,616.82 261.15,616.82"];
+		"4069372f720c4b32a9c17abe96f5a944" -> "522e9babc33749718eeec74e241f96ca"	[dir=forward,
+			fontcolor="#2D3436",
+			fontname="Sans-Serif",
+			fontsize=13,
+			pos="e,588,605.23 588,691.44 588,691.44 588,616.75 588,616.75"];
+		"4069372f720c4b32a9c17abe96f5a944" -> d877ed9642294f1aa4f34490bff06383	[dir=forward,
+			fontcolor="#2D3436",
+			fontname="Sans-Serif",
+			fontsize=13,
+			pos="e,429.9,605.27 568.09,737 512.36,737 429.9,737 429.9,737 429.9,737 429.9,616.78 429.9,616.78"];
+		"4069372f720c4b32a9c17abe96f5a944" -> "3202c02f5a534d62b8a97a78d7b236da"	[dir=forward,
+			fontcolor="#2D3436",
+			fontname="Sans-Serif",
+			fontsize=13,
+			pos="e,280.65,605.2 567.86,783 473.88,783 280.65,783 280.65,783 280.65,783 280.65,616.71 280.65,616.71"];
+		"960a1ec7d63541e897d1cea55849581c" -> "3202c02f5a534d62b8a97a78d7b236da"	[dir=forward,
+			fontcolor="#2D3436",
+			fontname="Sans-Serif",
+			fontsize=13,
+			pos="e,270.9,605.15 799.6,914.58 799.6,877.47 799.6,839 799.6,839 799.6,839 270.9,839 270.9,839 270.9,839 270.9,616.66 270.9,616.66"];
+		"70b878b559424ea09be446fe09294bbb" -> "672615b5809a4424831639b748ab70da"	[dir=forward,
+			fontcolor="#2D3436",
+			fontname="Sans-Serif",
+			fontsize=13,
+			pos="e,926.29,314 931.4,691.61 931.4,566.73 931.4,314 931.4,314 931.4,314 930.89,314 930.89,314"];
+		"9a1d7b25ed7a475b8de5effbd8fe0a12" -> ea7e143a170d4a7fb1cc26c82d7be761	[dir=forward,
+			fontcolor="#2D3436",
+			fontname="Sans-Serif",
+			fontsize=13,
+			pos="e,1023,382.5 220.5,914.49 220.5,886.27 220.5,860 220.5,860 220.5,860 1023,860 1023,860 1023,860 1023,394.01 1023,394.01"];
+		cbfa604b663244fd88e744ac9440d03e -> ea7e143a170d4a7fb1cc26c82d7be761	[dir=forward,
+			fontcolor="#2D3436",
+			fontname="Sans-Serif",
+			fontsize=13,
+			pos="e,1011.3,382.25 727.9,468.84 727.9,452.66 727.9,440 727.9,440 727.9,440 1011.3,440 1011.3,440 1011.3,440 1011.3,393.77 1011.3,393.77"];
+	}
+	"3091271f688b4dd7b183f773b2e8f1e1"	[height=1.9,
+		image="/Users/kossivihyacintheagbedjinou/Downloads/Architecture_Diagrams_Python_AI-main/venv/lib/python3.9/site-packages/resources/onprem/\
+client/users.png",
+		label=Users,
+		pos="882,1651",
+		shape=none];
+	b151c8c9acf14a28be04d626a542b520	[height=1.9,
+		image="/Users/kossivihyacintheagbedjinou/Downloads/Architecture_Diagrams_Python_AI-main/venv/lib/python3.9/site-packages/resources/azure/\
+network/front-doors.png",
+		label="afd-contoso",
+		pos="882,1428.2",
+		shape=none];
+	"3091271f688b4dd7b183f773b2e8f1e1" -> b151c8c9acf14a28be04d626a542b520	[dir=forward,
+		fontcolor="#2D3436",
+		fontname="Sans-Serif",
+		fontsize=13,
+		pos="e,882,1496.4 882,1582.6 882,1582.6 882,1507.9 882,1507.9"];
+	"0f6a121997f94e1e80e1691b0cf2c102"	[height=1.9,
+		image="/Users/kossivihyacintheagbedjinou/Downloads/Architecture_Diagrams_Python_AI-main/venv/lib/python3.9/site-packages/resources/azure/\
+analytics/log-analytics-workspaces.png",
+		label="law-contoso-prod",
+		pos="1124,91.4",
+		shape=none];
+	ea7e143a170d4a7fb1cc26c82d7be761 -> "0f6a121997f94e1e80e1691b0cf2c102"	[dir=forward,
+		fontcolor="#2D3436",
+		fontname="Sans-Serif",
+		fontsize=13,
+		pos="e,1087,159.63 1087,245.84 1087,245.84 1087,171.15 1087,171.15"];
+	f53e5bc996d74736940bd077029a0e99 -> "0f6a121997f94e1e80e1691b0cf2c102"	[dir=forward,
+		fontcolor="#2D3436",
+		fontname="Sans-Serif",
+		fontsize=13,
+		pos="e,1155.9,159.68 909.9,1137.2 909.9,1120.9 909.9,1108 909.9,1108 909.9,1108 1155.9,1108 1155.9,1108 1155.9,1108 1155.9,171.19 1155.9,\
+171.19"];
+	"201e7ee59e2b40efb9416b5f35cbbb4a" -> "0f6a121997f94e1e80e1691b0cf2c102"	[dir=forward,
+		fontcolor="#2D3436",
+		fontname="Sans-Serif",
+		fontsize=13,
+		pos="e,1137.4,159.56 688.4,914.47 688.4,891.23 688.4,871 688.4,871 688.4,871 1137.4,871 1137.4,871 1137.4,871 1137.4,171.07 1137.4,171.07"];
+	b4fc1ca844474f5db52098c78c54ac73	[height=1.9,
+		image="/Users/kossivihyacintheagbedjinou/Downloads/Architecture_Diagrams_Python_AI-main/venv/lib/python3.9/site-packages/resources/azure/\
+devops/application-insights.png",
+		label="appi-contoso",
+		pos="1332,537",
+		shape=none];
+	"201e7ee59e2b40efb9416b5f35cbbb4a" -> b4fc1ca844474f5db52098c78c54ac73	[dir=forward,
+		fontcolor="#2D3436",
+		fontname="Sans-Serif",
+		fontsize=13,
+		pos="e,1332,605.16 708.4,914.38 708.4,896.44 708.4,882 708.4,882 708.4,882 1332,882 1332,882 1332,882 1332,616.67 1332,616.67"];
+	"4069372f720c4b32a9c17abe96f5a944" -> "0f6a121997f94e1e80e1691b0cf2c102"	[dir=forward,
+		fontcolor="#2D3436",
+		fontname="Sans-Serif",
+		fontsize=13,
+		pos="e,1118.9,159.57 627.8,691.75 627.8,662.1 627.8,634 627.8,634 627.8,634 1118.9,634 1118.9,634 1118.9,634 1118.9,171.08 1118.9,171.08"];
+	"4069372f720c4b32a9c17abe96f5a944" -> b4fc1ca844474f5db52098c78c54ac73	[dir=forward,
+		fontcolor="#2D3436",
+		fontname="Sans-Serif",
+		fontsize=13,
+		pos="e,1306.8,605.16 647.2,691.52 647.2,675.5 647.2,663 647.2,663 647.2,663 1306.8,663 1306.8,663 1306.8,663 1306.8,616.68 1306.8,616.68"];
+	"960a1ec7d63541e897d1cea55849581c" -> "0f6a121997f94e1e80e1691b0cf2c102"	[dir=forward,
+		fontcolor="#2D3436",
+		fontname="Sans-Serif",
+		fontsize=13,
+		pos="e,1073.6,105 812.6,914.47 812.6,708.27 812.6,105 812.6,105 812.6,105 1062.1,105 1062.1,105"];
+	"960a1ec7d63541e897d1cea55849581c" -> b4fc1ca844474f5db52098c78c54ac73	[dir=forward,
+		fontcolor="#2D3436",
+		fontname="Sans-Serif",
+		fontsize=13,
+		pos="e,1357.2,604.98 870.13,914.4 870.13,907.52 870.13,903 870.13,903 870.13,903 1357.2,903 1357.2,903 1357.2,903 1357.2,616.5 1357.2,\
+616.5"];
+	"672615b5809a4424831639b748ab70da" -> "0f6a121997f94e1e80e1691b0cf2c102"	[dir=forward,
+		fontcolor="#2D3436",
+		fontname="Sans-Serif",
+		fontsize=13,
+		pos="e,1073.8,132 876,245.84 876,194.14 876,132 876,132 876,132 1062.3,132 1062.3,132"];
+	bf06e1897192438cb869d6c626b3f0f8 -> "0f6a121997f94e1e80e1691b0cf2c102"	[dir=forward,
+		fontcolor="#2D3436",
+		fontname="Sans-Serif",
+		fontsize=13,
+		pos="e,1073.8,78 638,245.88 638,176.12 638,78 638,78 638,78 1062.3,78 1062.3,78"];
+	"7fbcd84b410245f09c56f6879051100b" -> "0f6a121997f94e1e80e1691b0cf2c102"	[dir=forward,
+		fontcolor="#2D3436",
+		fontname="Sans-Serif",
+		fontsize=13,
+		pos="e,1073.7,50 320,245.82 320,167.54 320,50 320,50 320,50 1062.2,50 1062.2,50"];
+	b151c8c9acf14a28be04d626a542b520 -> f53e5bc996d74736940bd077029a0e99	[dir=forward,
+		fontcolor="#2D3436",
+		fontname="Sans-Serif",
+		fontsize=13,
+		pos="e,882,1273.6 882,1359.8 882,1359.8 882,1285.1 882,1285.1"];
+}

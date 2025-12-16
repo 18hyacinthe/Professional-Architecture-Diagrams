@@ -1,6 +1,6 @@
 digraph "AFCON 2025 Ticket Reservation System
 Secure 2FA Architecture" {
-	graph [bb="0,0,902.75,1091",
+	graph [bb="0,0,1059.8,1097.2",
 		bgcolor=white,
 		compound=true,
 		fontcolor="#2D3436",
@@ -9,7 +9,7 @@ Secure 2FA Architecture" {
 		label="AFCON 2025 Ticket Reservation System
 Secure 2FA Architecture",
 		lheight=0.42,
-		lp="451.38,19",
+		lp="529.88,19",
 		lwidth=3.43,
 		nodesep=0.8,
 		pad=0.5,
@@ -31,36 +31,36 @@ Secure 2FA Architecture",
 	];
 	edge [color="#7B8894"];
 	subgraph "cluster_DevOps & Source Control" {
-		graph [bb="491,909.45,645,1083",
+		graph [bb="871,879.2,1025,1052.8",
 			bgcolor="#E5F5FD",
 			fontname="Sans-Serif",
 			fontsize=12,
 			label="DevOps & Source Control",
 			labeljust=l,
 			lheight=0.18,
-			lp="568,1072.6",
+			lp="948,1042.4",
 			lwidth=1.92,
 			pencolor="#AEB6BE",
 			rankdir=LR,
 			shape=box,
 			style=rounded
 		];
-		"86ec2a5881484bedaa3cf74046f7d067"	[height=1.9,
+		"27f7930c42c24e238a7f9d8856cca3f9"	[height=1.9,
 			image="/Users/kossivihyacintheagbedjinou/Downloads/Architecture_Diagrams_Python_AI-main/venv/lib/python3.9/site-packages/resources/onprem/\
 vcs/git.png",
 			label="GitHub Repository",
-			pos="568,985.85",
+			pos="942,955.6",
 			shape=none];
 	}
 	subgraph "cluster_Security Layer" {
-		graph [bb="79,592.7,209,809.8",
+		graph [bb="8,591.2,138,808.3",
 			bgcolor="#FFEBEE",
 			fontname="Sans-Serif",
 			fontsize=13,
 			label="Security Layer",
 			labeljust=l,
 			lheight=0.19,
-			lp="130.12,799.05",
+			lp="59.125,797.55",
 			lwidth=1.20,
 			margin=15,
 			pencolor="#AEB6BE",
@@ -68,108 +68,130 @@ vcs/git.png",
 			shape=box,
 			style=rounded
 		];
-		"993795795761453eaf0ae60ad122ad12"	[height=2.3,
+		"4a5e5cd262d24c7e8143f285e6c92709"	[height=2.3,
 			image="/Users/kossivihyacintheagbedjinou/Downloads/Architecture_Diagrams_Python_AI-main/venv/lib/python3.9/site-packages/resources/saas/\
 cdn/cloudflare.png",
 			label="Cloudflare
 (WAF, DDoS, Bot Protection)",
-			pos="144,690.5",
+			pos="73,689",
 			shape=none];
 	}
-	subgraph "cluster_Application Layer" {
-		graph [bb="217,318.1,764,838.55",
+	subgraph "cluster_Application Layer (Dockerized)" {
+		graph [bb="287,318.1,856,1089.2",
 			bgcolor="#E5F5FD",
 			fontname="Sans-Serif",
 			fontsize=12,
-			label="Application Layer",
+			label="Application Layer (Dockerized)",
 			labeljust=l,
 			lheight=0.18,
-			lp="271.5,828.17",
-			lwidth=1.29,
+			lp="377.12,1078.9",
+			lwidth=2.28,
 			pencolor="#AEB6BE",
 			rankdir=LR,
 			shape=box,
 			style=rounded
 		];
-		subgraph "cluster_Frontend (Next.js)" {
-			graph [bb="353,592.7,483,809.8",
+		subgraph "cluster_Frontend Container" {
+			graph [bb="455,591.2,587,1060.5",
 				bgcolor="#E3F2FD",
 				fontname="Sans-Serif",
 				fontsize=13,
-				label="Frontend (Next.js)",
+				label="Frontend Container",
 				labeljust=l,
 				lheight=0.19,
-				lp="415,799.05",
-				lwidth=1.50,
+				lp="521.12,1049.8",
+				lwidth=1.61,
 				margin=15,
 				pencolor="#AEB6BE",
 				rankdir=LR,
 				shape=box,
 				style=rounded
 			];
-			e66cf2d722e6416788538e5ff6203c43	[height=2.3,
+			"76c1f170166140cf8d5d884e0f1e71d9"	[height=1.9,
+				image="/Users/kossivihyacintheagbedjinou/Downloads/Architecture_Diagrams_Python_AI-main/venv/lib/python3.9/site-packages/resources/onprem/\
+container/docker.png",
+				label=Docker,
+				pos="521,955.6",
+				shape=none];
+			"32adc00e753647f3af3694b3acb96b77"	[height=2.3,
 				image="/Users/kossivihyacintheagbedjinou/Downloads/Architecture_Diagrams_Python_AI-main/venv/lib/python3.9/site-packages/resources/programming/\
 framework/react.png",
 				label="Next.js Client
 (Secure Cookies/HttpOnly)",
-				pos="418,690.5",
+				pos="521,689",
 				shape=none];
+			"76c1f170166140cf8d5d884e0f1e71d9" -> "32adc00e753647f3af3694b3acb96b77"	[dir=none,
+				fontcolor="#2D3436",
+				fontname="Sans-Serif",
+				fontsize=13,
+				pos="537.8,887.29 537.8,851.96 537.8,808.57 537.8,771.39"];
 		}
-		subgraph "cluster_Backend (NestJS)" {
-			graph [bb="386,326.1,516,543.2",
+		subgraph "cluster_Backend Container" {
+			graph [bb="717,326.1,848,793.9",
 				bgcolor="#F3E5F5",
 				fontname="Sans-Serif",
 				fontsize=13,
-				label="Backend (NestJS)",
+				label="Backend Container",
 				labeljust=l,
 				lheight=0.19,
-				lp="448.38,532.45",
-				lwidth=1.51,
+				lp="782.38,783.15",
+				lwidth=1.59,
 				margin=15,
 				pencolor="#AEB6BE",
 				rankdir=LR,
 				shape=box,
 				style=rounded
 			];
-			d2fb2ba8281e402e879b8446f09cc063	[height=2.3,
+			ecd9a1ac4c494b7a9ec6705b047607d5	[height=1.9,
+				image="/Users/kossivihyacintheagbedjinou/Downloads/Architecture_Diagrams_Python_AI-main/venv/lib/python3.9/site-packages/resources/onprem/\
+container/docker.png",
+				label=Docker,
+				pos="782,689",
+				shape=none];
+			"1da2e7be299241419e92022fa2e9f6b6"	[height=2.3,
 				image="/Users/kossivihyacintheagbedjinou/Downloads/Architecture_Diagrams_Python_AI-main/venv/lib/python3.9/site-packages/resources/programming/\
 language/nodejs.png",
 				label="NestJS API
 (Auth, Rate Limiting, 2FA Logic)",
-				pos="451,423.9",
+				pos="782,423.9",
 				shape=none];
+			ecd9a1ac4c494b7a9ec6705b047607d5 -> "1da2e7be299241419e92022fa2e9f6b6"	[dir=none,
+				fontcolor="#2D3436",
+				fontname="Sans-Serif",
+				fontsize=13,
+				pos="812.24,620.73 812.24,585.91 812.24,543.27 812.24,506.6"];
 		}
-		e66cf2d722e6416788538e5ff6203c43 -> d2fb2ba8281e402e879b8446f09cc063	[dir=forward,
+		"32adc00e753647f3af3694b3acb96b77" -> "1da2e7be299241419e92022fa2e9f6b6"	[dir=forward,
 			fontcolor="#2D3436",
 			fontname="Sans-Serif",
 			fontsize=13,
 			label="Login Credentials",
-			lp="335.5,557.95",
-			pos="e,451.45,506.5 451.45,607.97 451.45,607.97 451.45,518.01 451.45,518.01"];
-		e66cf2d722e6416788538e5ff6203c43 -> d2fb2ba8281e402e879b8446f09cc063	[dir=forward,
+			lp="405.5,556.45",
+			pos="e,771.92,506.57 571.17,613 644.4,613 771.92,613 771.92,613 771.92,613 771.92,518.08 771.92,518.08"];
+		"32adc00e753647f3af3694b3acb96b77" -> "1da2e7be299241419e92022fa2e9f6b6"	[dir=forward,
 			fontcolor="#2D3436",
 			fontname="Sans-Serif",
 			fontsize=13,
 			label="Verify Code",
-			lp="485.5,557.95",
-			pos="e,417.55,506.5 417.55,607.97 417.55,607.97 417.55,518.01 417.55,518.01"];
-		d2fb2ba8281e402e879b8446f09cc063 -> e66cf2d722e6416788538e5ff6203c43	[dir=forward,
+			lp="555.5,556.45",
+			pos="e,792.08,506.63 571.35,617 649.75,617 792.08,617 792.08,617 792.08,617 792.08,518.15 792.08,518.15"];
+		"1da2e7be299241419e92022fa2e9f6b6" -> "32adc00e753647f3af3694b3acb96b77"	[dir=forward,
 			fontcolor="#2D3436",
 			fontname="Sans-Serif",
 			fontsize=13,
 			label="Issue JWT (HttpOnly Cookie)",
-			lp="669.25,557.95",
-			pos="e,434.5,607.9 434.5,506.43 434.5,506.43 434.5,596.39 434.5,596.39"];
+			lp="739.25,556.45",
+			pos="e,571.36,610 751.76,506.61 751.76,556.31 751.76,610 751.76,610 751.76,610 582.87,610 582.87,610"];
 	}
 	subgraph "cluster_Data Persistence Layer" {
-		graph [bb="314,46,470,263.1",
+		graph [bb="703,46,859,263.1",
 			bgcolor="#FFF3E0",
 			fontname="Sans-Serif",
 			fontsize=13,
 			label="Data Persistence Layer",
 			labeljust=l,
 			lheight=0.19,
-			lp="392.12,252.35",
+			lp="781.12,252.35",
 			lwidth=1.95,
 			margin=15,
 			pencolor="#AEB6BE",
@@ -177,110 +199,110 @@ language/nodejs.png",
 			shape=box,
 			style=rounded
 		];
-		fd70963c3e3c42baa2fc3a3c9e82ae3c	[height=2.3,
+		f6ef62a767ed4eaa961289bf31ad05dd	[height=2.3,
 			image="/Users/kossivihyacintheagbedjinou/Downloads/Architecture_Diagrams_Python_AI-main/venv/lib/python3.9/site-packages/resources/onprem/\
 database/postgresql.png",
 			label="PostgreSQL
 (User Data, Tickets, Transactions)",
-			pos="392,143.8",
+			pos="781,143.8",
 			shape=none];
 	}
 	subgraph "cluster_External Services" {
-		graph [bb="8,53,124,255.35",
+		graph [bb="274,53,390,255.35",
 			bgcolor="#E5F5FD",
 			fontname="Sans-Serif",
 			fontsize=12,
 			label="External Services",
 			labeljust=l,
 			lheight=0.18,
-			lp="62.875,244.97",
+			lp="328.88,244.97",
 			lwidth=1.30,
 			pencolor="#AEB6BE",
 			rankdir=LR,
 			shape=box,
 			style=rounded
 		];
-		d285b60a38f84be38e63c1052dc042f4	[height=2.3,
+		fe967805246948d8bb4173a18c486eca	[height=2.3,
 			image="/Users/kossivihyacintheagbedjinou/Downloads/Architecture_Diagrams_Python_AI-main/venv/lib/python3.9/site-packages/resources/onprem/\
 network/internet.png",
 			label="Email Service
 (SMTP/SendGrid)",
-			pos="66,143.8",
+			pos="332,143.8",
 			shape=none];
 	}
-	"8ab51f00755e47c3bed6336d66b398dd"	[height=2.3,
+	bc908b78f3bb4e8d82775b00bb0267de	[height=2.3,
 		image="/Users/kossivihyacintheagbedjinou/Downloads/Architecture_Diagrams_Python_AI-main/venv/lib/python3.9/site-packages/resources/onprem/\
 client/users.png",
 		label="End Users
 (Fans)",
-		pos="144,985.85",
+		pos="211,955.6",
 		shape=none];
-	"8ab51f00755e47c3bed6336d66b398dd" -> "993795795761453eaf0ae60ad122ad12"	[dir=forward,
+	bc908b78f3bb4e8d82775b00bb0267de -> "4a5e5cd262d24c7e8143f285e6c92709"	[dir=forward,
 		fontcolor="#2D3436",
 		fontname="Sans-Serif",
 		fontsize=13,
 		label="HTTPS (TLS)",
-		lp="184.88,853.3",
-		pos="e,144,773.14 144,903.19 144,903.19 144,784.66 144,784.66"];
-	"8ab51f00755e47c3bed6336d66b398dd" -> e66cf2d722e6416788538e5ff6203c43	[dir=forward,
+		lp="124.88,823.05",
+		pos="e,73,771.65 160.79,956 121.33,956 73,956 73,956 73,956 73,783.17 73,783.17"];
+	bc908b78f3bb4e8d82775b00bb0267de -> "32adc00e753647f3af3694b3acb96b77"	[dir=forward,
 		fontcolor="#2D3436",
 		fontname="Sans-Serif",
 		fontsize=13,
 		label="Input 2FA Code",
-		lp="338.12,853.3",
-		pos="e,401.2,773.17 194.2,910 269.05,910 401.2,910 401.2,910 401.2,910 401.2,784.68 401.2,784.68",
+		lp="410.12,823.05",
+		pos="e,504.2,771.69 261.07,882 344.81,882 504.2,882 504.2,882 504.2,882 504.2,783.2 504.2,783.2",
 		style=dashed];
-	"86ec2a5881484bedaa3cf74046f7d067" -> e66cf2d722e6416788538e5ff6203c43	[dir=forward,
+	"27f7930c42c24e238a7f9d8856cca3f9" -> "32adc00e753647f3af3694b3acb96b77"	[dir=forward,
 		fontcolor="#2D3436",
 		fontname="Sans-Serif",
 		fontsize=13,
 		label="CI/CD Deployment",
-		lp="504.88,853.3",
-		pos="e,434.8,772.94 517.64,1009 479.92,1009 434.8,1009 434.8,1009 434.8,1009 434.8,784.45 434.8,784.45",
+		lp="748.88,823.05",
+		pos="e,571.37,765 925.2,887.33 925.2,832.64 925.2,765 925.2,765 925.2,765 582.89,765 582.89,765",
 		style=dotted];
-	"86ec2a5881484bedaa3cf74046f7d067" -> d2fb2ba8281e402e879b8446f09cc063	[dir=forward,
+	"27f7930c42c24e238a7f9d8856cca3f9" -> "1da2e7be299241419e92022fa2e9f6b6"	[dir=forward,
 		fontcolor="#2D3436",
 		fontname="Sans-Serif",
 		fontsize=13,
 		label="CI/CD Deployment",
-		lp="846.88,690.5",
-		pos="e,484.9,506.66 517.74,963 500.24,963 484.9,963 484.9,963 484.9,963 484.9,518.17 484.9,518.17",
+		lp="1003.9,689",
+		pos="e,832.19,424 958.8,887.46 958.8,744.02 958.8,424 958.8,424 958.8,424 843.7,424 843.7,424",
 		style=dotted];
-	"993795795761453eaf0ae60ad122ad12" -> e66cf2d722e6416788538e5ff6203c43	[dir=forward,
+	"4a5e5cd262d24c7e8143f285e6c92709" -> "32adc00e753647f3af3694b3acb96b77"	[dir=forward,
 		fontcolor="#2D3436",
 		fontname="Sans-Serif",
 		fontsize=13,
 		label="Filtered Traffic",
-		lp="5,46",
-		pos="e,368.06,691 194.26,691 194.26,691 356.55,691 356.55,691"];
-	d2fb2ba8281e402e879b8446f09cc063 -> fd70963c3e3c42baa2fc3a3c9e82ae3c	[dir=forward,
+		lp="45,46",
+		pos="e,470.89,689 123.09,689 123.09,689 459.38,689 459.38,689"];
+	"1da2e7be299241419e92022fa2e9f6b6" -> f6ef62a767ed4eaa961289bf31ad05dd	[dir=forward,
 		fontcolor="#2D3436",
 		fontname="Sans-Serif",
 		fontsize=13,
 		label="Validate User",
-		lp="501.75,284.6",
-		pos="e,428.47,226.22 428.47,341.38 428.47,341.38 428.47,237.73 428.47,237.73"];
-	d2fb2ba8281e402e879b8446f09cc063 -> fd70963c3e3c42baa2fc3a3c9e82ae3c	[dir=forward,
+		lp="890.75,284.6",
+		pos="e,798.13,226.22 798.13,341.38 798.13,341.38 798.13,237.73 798.13,237.73"];
+	"1da2e7be299241419e92022fa2e9f6b6" -> f6ef62a767ed4eaa961289bf31ad05dd	[dir=forward,
 		fontcolor="#2D3436",
 		fontname="Sans-Serif",
 		fontsize=13,
 		label="Prisma ORM
 (Read/Write)",
-		lp="360.88,284.6",
-		pos="e,414.53,226.22 414.53,341.38 414.53,341.38 414.53,237.73 414.53,237.73"];
-	d2fb2ba8281e402e879b8446f09cc063 -> d285b60a38f84be38e63c1052dc042f4	[dir=forward,
+		lp="749.88,284.6",
+		pos="e,764.87,226.22 764.87,341.38 764.87,341.38 764.87,237.73 764.87,237.73"];
+	"1da2e7be299241419e92022fa2e9f6b6" -> fe967805246948d8bb4173a18c486eca	[dir=forward,
 		fontcolor="#2D3436",
 		fontname="Sans-Serif",
 		fontsize=13,
 		label="Generate 2FA Code",
-		lp="184.88,284.6",
-		pos="e,105,226.35 400.69,424 304.73,424 105,424 105,424 105,424 105,237.87 105,237.87"];
-	d285b60a38f84be38e63c1052dc042f4 -> "8ab51f00755e47c3bed6336d66b398dd"	[dir=forward,
+		lp="510.88,284.6",
+		pos="e,348.8,226.35 731.88,424 617.85,424 348.8,424 348.8,424 348.8,424 348.8,237.87 348.8,237.87"];
+	fe967805246948d8bb4173a18c486eca -> bc908b78f3bb4e8d82775b00bb0267de	[dir=forward,
 		fontcolor="#2D3436",
 		fontname="Sans-Serif",
 		fontsize=13,
 		label="Send Code",
-		lp="39.75,557.95",
-		pos="e,93.812,986 54.6,226.47 54.6,438.67 54.6,986 54.6,986 54.6,986 82.299,986 82.299,986",
+		lp="244.75,556.45",
+		pos="e,261.27,878 315.2,226.59 315.2,418.61 315.2,878 315.2,878 315.2,878 272.78,878 272.78,878",
 		style=dashed];
 }

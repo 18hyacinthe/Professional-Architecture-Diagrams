@@ -3,6 +3,7 @@ from diagrams.onprem.client import Users, Client
 from diagrams.onprem.network import Internet
 from diagrams.onprem.database import Postgresql
 from diagrams.onprem.vcs import Git
+from diagrams.onprem.container import Docker
 from diagrams.programming.framework import React
 from diagrams.programming.language import Nodejs, Typescript
 from diagrams.saas.cdn import Cloudflare
@@ -41,13 +42,17 @@ with Diagram("AFCON 2025 Ticket Reservation System\nSecure 2FA Architecture",
     with Cluster("Security Layer", graph_attr=security_cluster_attr):
         cf = Cloudflare("Cloudflare\n(WAF, DDoS, Bot Protection)")
 
-    with Cluster("Application Layer"):
+    with Cluster("Application Layer (Dockerized)"):
         
-        with Cluster("Frontend (Next.js)", graph_attr=frontend_cluster_attr):
+        with Cluster("Frontend Container", graph_attr=frontend_cluster_attr):
+            docker_fe = Docker("Docker")
             client_app = React("Next.js Client\n(Secure Cookies/HttpOnly)")
+            docker_fe - client_app
         
-        with Cluster("Backend (NestJS)", graph_attr=backend_cluster_attr):
+        with Cluster("Backend Container", graph_attr=backend_cluster_attr):
+            docker_be = Docker("Docker")
             api = Nodejs("NestJS API\n(Auth, Rate Limiting, 2FA Logic)")
+            docker_be - api
             
     with Cluster("Data Persistence Layer", graph_attr=data_cluster_attr):
         db = Postgresql("PostgreSQL\n(User Data, Tickets, Transactions)")
